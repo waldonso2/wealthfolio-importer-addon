@@ -34,7 +34,7 @@ function activity(overrides: Partial<ActivityDetails>): ActivityDetails {
   return {
     id: "a",
     activityType: "BUY",
-    date: new Date("2026-03-02T10:00:00Z"),
+    date: "2026-03-02T10:00:00Z",
     quantity: "101",
     unitPrice: "10",
     amount: "1011",
@@ -78,8 +78,8 @@ describe("activities on a mapping", () => {
   const wrong = ticker({ existingAssetId: "asset-2x" });
   const activities = [
     activity({ id: "buy-3x" }),
-    activity({ id: "sell-3x", activityType: "SELL", date: new Date("2026-03-09T10:00:00Z") }),
-    activity({ id: "old-2x", date: new Date("2021-05-01T10:00:00Z"), comment: "TEST Crude Oil 2x [..]" }),
+    activity({ id: "sell-3x", activityType: "SELL", date: "2026-03-09T10:00:00Z" }),
+    activity({ id: "old-2x", date: "2021-05-01T10:00:00Z", comment: "TEST Crude Oil 2x [..]" }),
     activity({ id: "cash-leg", activityType: "TRANSFER_IN", assetId: "", assetSymbol: "" }),
     activity({ id: "other-account", accountId: "elsewhere" }),
     activity({ id: "other-asset", assetId: "asset-x", assetSymbol: "XYZ" }),
