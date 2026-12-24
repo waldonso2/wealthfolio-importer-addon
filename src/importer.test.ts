@@ -231,7 +231,7 @@ describe("matchExisting", () => {
     ({
       id: "e1",
       activityType: "BUY",
-      date: new Date("2024-01-01T08:30:00.000Z"),
+      date: "2024-01-01T08:30:00.000Z",
       quantity: "2",
       unitPrice: "100",
       amount: "201",
@@ -264,7 +264,7 @@ describe("matchExisting", () => {
 
   it("no match for another day, other shares, another amount or account", () => {
     for (const o of [
-      { date: new Date("2024-01-03T10:00:00.000Z") },
+      { date: "2024-01-03T10:00:00.000Z" },
       { quantity: "3" },
       { amount: "250" },
       { accountId: "other" },
@@ -285,7 +285,7 @@ describe("matchExisting", () => {
     ] as ActivityImport[];
     const m = matchExisting(
       divs,
-      [existing({ activityType: "DIVIDEND", quantity: "1", amount: "19.14", date: new Date("2024-03-01T07:00:00.000Z") })],
+      [existing({ activityType: "DIVIDEND", quantity: "1", amount: "19.14", date: "2024-03-01T07:00:00.000Z" })],
       new Map(),
     );
     expect([...m.keys()]).toEqual([1]);
@@ -303,9 +303,9 @@ describe("matchExisting", () => {
       act({ lineNumber: 4, accountId: "cash", symbol: "$CASH-EUR", activityType: "INTEREST", amount: "3.21", date: "2024-02-03T00:00:00.000Z" }),
     ] as ActivityImport[];
     const synced = [
-      existing({ id: "s1", accountId: "cash", activityType: "DEPOSIT", amount: "500", quantity: "1", unitPrice: "1", assetId: "", assetSymbol: "", date: new Date("2024-02-01T08:00:00.000Z"), comment: "Einzahlung [SYNC tr:a]" }),
-      existing({ id: "s2", accountId: "cash", activityType: "WITHDRAWAL", amount: "12.9", quantity: "1", unitPrice: "1", assetId: "", assetSymbol: "", date: new Date("2024-02-02T12:00:00.000Z"), comment: "Karte [SYNC tr:b]" }),
-      existing({ id: "s3", accountId: "cash", activityType: "INTEREST", amount: "3.21", quantity: "1", unitPrice: "1", assetId: "", assetSymbol: "", date: new Date("2024-02-02T22:00:00.000Z"), comment: "Zinsen [SYNC tr:c]" }),
+      existing({ id: "s1", accountId: "cash", activityType: "DEPOSIT", amount: "500", quantity: "1", unitPrice: "1", assetId: "", assetSymbol: "", date: "2024-02-01T08:00:00.000Z", comment: "Einzahlung [SYNC tr:a]" }),
+      existing({ id: "s2", accountId: "cash", activityType: "WITHDRAWAL", amount: "12.9", quantity: "1", unitPrice: "1", assetId: "", assetSymbol: "", date: "2024-02-02T12:00:00.000Z", comment: "Karte [SYNC tr:b]" }),
+      existing({ id: "s3", accountId: "cash", activityType: "INTEREST", amount: "3.21", quantity: "1", unitPrice: "1", assetId: "", assetSymbol: "", date: "2024-02-02T22:00:00.000Z", comment: "Zinsen [SYNC tr:c]" }),
     ];
     const m = matchExisting(csv, synced, new Map());
     // The second card payment of 12.90 is new: only one is in Wealthfolio.

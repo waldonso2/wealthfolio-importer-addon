@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.14.0] - 2026-12-24
+
+### Changed
+
+- **Built for Wealthfolio 3.14** (#167, #163): `@wealthfolio/addon-sdk`, `@wealthfolio/ui` and `@wealthfolio/addon-dev-tools` 3.14; `sdkVersion` and `minWealthfolioVersion` 3.14.0. The addon now needs Wealthfolio 3.14 or later; on Wealthfolio 3.12 or 3.13 keep the addon 3.12.2. No change to the import.
+
+### Security
+
+- papaparse 5.7.2 (the CSV reader, part of `addon.js`): fixes a denial of service on quoted CSV fields (GHSA-2m3w-6mh6-8j3w).
+
 ## [3.12.2] - 2026-11-09
 
 ### Changed

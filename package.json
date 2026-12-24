@@ -1,6 +1,6 @@
 {
   "name": "broker-importer-addon",
-  "version": "3.12.2",
+  "version": "3.14.0",
   "description": "Import Trade Republic and Scalable Capital CSV exports and PDF statements (incl. DKB) into Wealthfolio",
   "type": "module",
   "main": "dist/addon.js",
@@ -36,12 +36,12 @@
     "perf": "vitest run --config vitest.perf.config.ts"
   },
   "dependencies": {
-    "papaparse": "^5.7.0",
+    "papaparse": "^5.7.2",
     "pdfjs-dist": "4.10.38"
   },
   "peerDependencies": {
-    "@wealthfolio/addon-sdk": "^3.12.0",
-    "@wealthfolio/ui": "^3.12.0",
+    "@wealthfolio/addon-sdk": "^3.14.0",
+    "@wealthfolio/ui": "^3.14.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -55,9 +55,9 @@
     "@types/react-dom": "^19.2.5",
     "@vitejs/plugin-react": "^6.1.0",
     "@vitest/coverage-v8": "4.1.11",
-    "@wealthfolio/addon-dev-tools": "^3.12.0",
-    "@wealthfolio/addon-sdk": "^3.12.0",
-    "@wealthfolio/ui": "^3.12.0",
+    "@wealthfolio/addon-dev-tools": "^3.14.0",
+    "@wealthfolio/addon-sdk": "^3.14.0",
+    "@wealthfolio/ui": "^3.14.0",
     "axe-core": "^4.14.0",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
